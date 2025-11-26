@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #f9fafb;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.exemplo.controllers.VendasController">
+
+    <left>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: white;">
+            <content>
+                <VBox prefWidth="250.0" spacing="20.0" style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0;">
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </padding>
+                    <children>
+                        <Label text="Filtros" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+                        <!-- FILTRO: CATEGORIAS -->
+                        <VBox spacing="8.0">
+                            <Label text="Categorias" style="-fx-font-weight: bold;" />
+                            <Separator />
+                            <VBox fx:id="categoriaFiltrosBox" spacing="5.0" />
+                        </VBox>
+
+                        <!-- FILTRO: NÍVEL DE POTÊNCIA (COM RADIOBUTTONS) -->
+                        <VBox spacing="8.0">
+                            <Label text="Nível de Potência" style="-fx-font-weight: bold;" />
+                            <Separator />
+                            <fx:define>
+                                <ToggleGroup fx:id="grupoPotencia" />
+                            </fx:define>
+                            <!-- MUDANÇA: Usamos RadioButton para garantir seleção única -->
+                            <RadioButton fx:id="rbPotenciaEntrada" text="Entrada (0-3)" />
+                            <RadioButton fx:id="rbPotenciaIntermediario" text="Intermediário (4-7)" />
+                            <RadioButton fx:id="rbPotenciaAvancado" text="Avançado (8-10)" />
+                            <Button onAction="#limparFiltroPotencia" text="Limpar seleção" style="-fx-background-color: transparent; -fx-text-fill: #2196F3; -fx-cursor: hand; -fx-font-size: 11px; -fx-padding: 5 0 0 0;" />
+                        </VBox>
+
+                        <!-- FILTRO: FAIXA DE PREÇO -->
+                        <VBox spacing="8.0">
+                            <Label text="Faixa de Preço" style="-fx-font-weight: bold;" />
+                            <Separator />
+                            <HBox spacing="10.0" alignment="CENTER">
+                                <TextField fx:id="precoMinField" promptText="Mín" prefWidth="80" />
+                                <Label text="-" />
+                                <TextField fx:id="precoMaxField" promptText="Máx" prefWidth="80" />
+                            </HBox>
+                        </VBox>
+
+                        <Button onAction="#aplicarFiltros" maxWidth="Infinity" text="Aplicar Filtros" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 10;"/>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </left>
+
+    <!-- O resto do FXML (center) permanece igual -->
+    <center>
+        <BorderPane>
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;">
+                    <padding><Insets bottom="10.0" left="20.0" right="20.0" top="10.0" /></padding>
+                    <TextField fx:id="campoBusca" onAction="#aplicarFiltros" HBox.hgrow="ALWAYS" promptText="O que você está procurando?" style="-fx-font-size: 14px;" />
+                    <Button onAction="#aplicarFiltros" text="Buscar" style="-fx-background-color: #2196F3; -fx-text-fill: white;" />
+                </HBox>
+            </top>
+            <center>
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                    <content>
+                        <TilePane fx:id="productGrid" hgap="20.0" vgap="20.0" style="-fx-background-color: transparent;">
+                            <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                        </TilePane>
+                    </content>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>
